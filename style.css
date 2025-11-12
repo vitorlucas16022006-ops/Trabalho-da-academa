@@ -1,0 +1,321 @@
+/* ==================== */
+/* RESET & BASE */
+/* ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #fff;
+    /* Alterações para o rodapé */
+    display: flex; /* Transforma o body em um container flexbox */
+    flex-direction: column; /* Organiza os itens (header, section, footer) em uma coluna */
+    min-height: 100vh; /* Garante que o body ocupe a altura total da tela */
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Botões padrão */
+.btn {
+    background: #f97316;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: #e65c00;
+}
+
+/* ==================== */
+/* HEADER & NAV */
+/* ==================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+    padding: 15px 40px;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+header .logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+header .logo-img {
+    font-size: 1.8rem;
+    color: #f97316;
+}
+
+/* Navegação */
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+nav ul li a {
+    color: #fff;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+nav ul li a:hover,
+nav ul li a.active {
+    background: #f97316;
+}
+
+/* ==================== */
+/* HOME */
+/* ==================== */
+.home {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Estilo para o vídeo de fundo */
+#background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Garante que o overlay cubra o vídeo */
+.home .overlay {
+    background: rgba(0,0,0,0.6);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.home .content {
+    position: relative;
+    z-index: 1;
+}
+
+.home h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+.home p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+/* ==================== */
+/* SERVIÇOS */
+/* ==================== */
+.servicos {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f9f9f9;
+    flex: 1; /* Adicionado: Faz esta seção crescer e ocupar o espaço restante */
+}
+
+/* Altera a lista de serviços para um grid */
+.servicos ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Estilo para cada item da lista (cada serviço) */
+.servicos ul li {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.servicos ul li:hover {
+    transform: translateY(-5px);
+}
+
+/* Padroniza o tamanho das imagens dentro dos itens */
+.servicos ul li img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* Estilo para a sobreposição de texto */
+.servicos .service-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    text-align: center;
+}
+/* Estilo para o texto na sobreposição */
+.servicos .service-info h3 {
+    color: #f97316;
+    margin-bottom: 10px;
+}
+.servicos .service-info p {
+    font-size: 0.9rem;
+}
+
+/* Mostra a sobreposição quando o mouse está em cima */
+.servicos ul li:hover .service-info {
+    opacity: 1;
+}
+
+/* ==================== */
+/* CADASTRO */
+/* ==================== */
+.cadastro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: #f5f5f5;
+    flex: 1; /* Adicionado para a página de cadastro */
+}
+.cadastro form {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    max-width: 450px;
+    width: 100%;
+}
+.cadastro h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #f97316;
+}
+.cadastro input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+}
+.cadastro button {
+    width: 100%;
+}
+
+/* ==================== */
+/* LOGIN */
+/* ==================== */
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: #f5f5f5;
+    flex: 1; /* Adicionado para a página de login */
+}
+.login .form-card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+.login h2 {
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: #f97316;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.login .input-group {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+.login .input-group i {
+    margin-right: 10px;
+    color: #555;
+}
+.login .input-group input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 1rem;
+}
+.login .extra {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+.login .extra a {
+    color: #f97316;
+    font-weight: 600;
+}
+.login .extra a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== */
+/* FOOTER */
+/* ==================== */
+footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
